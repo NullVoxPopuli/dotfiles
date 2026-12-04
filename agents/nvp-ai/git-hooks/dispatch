@@ -1,0 +1,21 @@
+#!/bin/sh
+#
+# A global core.hooksPath turns off the hooks in .git/hooks of each
+# repository. Every hook name in this folder links to this file, so
+# the repository's own hook still runs after the global step.
+
+hook_name="$(basename "$0")"
+
+if [ "$hook_name" = "prepare-commit-msg" ]; then
+  co_author="Co-Authored-By: NullVoxPopuli <199018+NullVoxPopuli@users.noreply.github.com>"
+
+  if ! grep -qiF "$co_author" "$1"; then
+    git interpret-trailers --in-place --if-exists addIfDifferent --trailer "$co_author" "$1"
+  fi
+fi
+
+local_hook="$(git rev-parse --git-common-dir)/hooks/$hook_name"
+
+if [ -x "$local_hook" ]; then
+  exec "$local_hook" "$@"
+fi
