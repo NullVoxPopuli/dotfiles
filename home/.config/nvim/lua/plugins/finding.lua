@@ -76,6 +76,12 @@ return function(use)
         -- there are no required options atm
         -- engine = 'ripgrep' is default, but 'astgrep' or 'astgrep-rules' can
         -- be specified
+        engines = {
+          ripgrep = {
+            -- "--hidden" is how we see dot-prefixed folders
+            extraArgs = '--hidden'
+          }
+        }
       });
     end
   }
