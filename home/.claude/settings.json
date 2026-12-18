@@ -12,7 +12,6 @@
   "tui": "fullscreen",
   "autoMemoryDirectory": "~/.claude/memory",
   "theme": "dark",
-  "defaultMode": "bypassPermissions",
   "includeCoAuthoredBy": false,
   "attribution": {
     "commit": "",
