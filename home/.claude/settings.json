@@ -3,8 +3,18 @@
   "enabledPlugins": {
     "chrome-devtools-mcp@claude-plugins-official": true
   },
+  "outputStyle": "simple-english",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
   "tui": "fullscreen",
   "autoMemoryDirectory": "~/.claude/memory",
   "theme": "dark",
-  "outputStyle": "simple-english"
+  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
 }
